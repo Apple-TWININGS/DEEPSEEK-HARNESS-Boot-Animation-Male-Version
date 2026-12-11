@@ -1,6 +1,6 @@
 # DSH 开机动画 · 壁纸（男版）
 
-[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/apple-twinings/deepseek-harness-boot-animation-male-version)
+[![awesome-dsh-plugin](https://img.shields.io/badge/awesome--dsh--plugin-submitted-yellow.svg)](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/22398)
 [![npm](https://img.shields.io/npm/v/dsh-boot-animation-male.svg)](https://www.npmjs.com/package/dsh-boot-animation-male)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f7bff.svg)](LICENSE)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.0--rc.2-2f7bff.svg)](https://github.com/deepseek-ai/deepseek-harness)
