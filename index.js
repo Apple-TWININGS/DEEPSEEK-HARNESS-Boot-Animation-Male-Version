@@ -148,8 +148,10 @@ export function apply(ctx) {
     const webServer = injected.webServer
     const connection = injected.connection
     if (!webServer || typeof webServer.register !== 'function') return
-    // 濯掍綋璺敱鍚屾牱瑕佽繃 DSH 鐨勬祻瑙堝櫒淇′换杈圭晫锛氭病鏈夋湁鏁?cookie 鐨勮姹備竴寰嬫嫆缁濓紝
-    // 杩欐牱娴忚鍣ㄩ噷鎵撳紑鐨勫叾瀹冪綉椤靛氨鏃犳硶鍊熷姪鐢ㄦ埛鐨勪細璇濈洿鎺ヨ鍙栬繖浜涙枃浠躲€?    if (!connection || typeof connection.requestRejection !== 'function') return
+    // The media route uses the same browser trust boundary as /api: a request
+    // without a valid cookie is rejected, so another page open in the browser
+    // cannot read these files through the user's session.
+    if (!connection || typeof connection.requestRejection !== 'function') return
     const guarded = (req, res) => {
       let rejection
       try {
