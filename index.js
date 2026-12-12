@@ -67,7 +67,7 @@ function serve(req, res) {
   }
 
   if (urlPath === ROUTE + '/health') {
-    sendJson(res, 200, { ok: true, plugin: 'dsh-boot-animation-male', version: '1.0.2' })
+    sendJson(res, 200, { ok: true, plugin: 'dsh-boot-animation-male', version: '1.0.3' })
     return
   }
 
@@ -144,13 +144,29 @@ function serve(req, res) {
 }
 
 export function apply(ctx) {
-  ctx.inject(['webServer'], (injected) => {
+  ctx.inject(['webServer', 'connection'], (injected) => {
     const webServer = injected.webServer
+    const connection = injected.connection
     if (!webServer || typeof webServer.register !== 'function') return
+    // 濯掍綋璺敱鍚屾牱瑕佽繃 DSH 鐨勬祻瑙堝櫒淇′换杈圭晫锛氭病鏈夋湁鏁?cookie 鐨勮姹備竴寰嬫嫆缁濓紝
+    // 杩欐牱娴忚鍣ㄩ噷鎵撳紑鐨勫叾瀹冪綉椤靛氨鏃犳硶鍊熷姪鐢ㄦ埛鐨勪細璇濈洿鎺ヨ鍙栬繖浜涙枃浠躲€?    if (!connection || typeof connection.requestRejection !== 'function') return
+    const guarded = (req, res) => {
+      let rejection
+      try {
+        rejection = connection.requestRejection({ headers: req.headers })
+      } catch {
+        rejection = 403
+      }
+      if (rejection) {
+        sendJson(res, rejection, { ok: false, error: 'unauthorized' })
+        return
+      }
+      return serve(req, res)
+    }
     injected.effect(() => webServer.register({
       kind: 'prefix',
       path: ROUTE,
-      handler: serve,
+      handler: guarded,
     }))
   })
 }
