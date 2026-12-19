@@ -48,7 +48,13 @@ dsh plugin --profile web add "D:\path\to\DEEPSEEK-HARNESS-Boot-Animation-Male-Ve
 
 Reload the page to see the boot animation. Settings live under **Settings → Boot animation**.
 
-> npm package: [`dsh-boot-animation-male`](https://www.npmjs.com/package/dsh-boot-animation-male) (currently 1.0.2).
+> npm package: [`dsh-boot-animation-male`](https://www.npmjs.com/package/dsh-boot-animation-male) (latest on npm is 1.0.3).
+
+## Version 1.0.4
+
+- Fixes the broken media route on DSH 0.3.0-rc.4 by using `webServer.register({ ..., auth: 'required' })` instead of the removed `connection.requestRejection`.
+- Replaces the removed theme tokens `--dsw-alias-label-tertiary` and `--dsw-alias-interactive-bg-hover` with current tokens.
+- Aligns the version number in `package.json`, `client.js` and `/health` to 1.0.4 and declares `engines.dsh` as `^0.3.0-rc.4`.
 
 > If the plugin does not show up, append `"dsh-boot-animation-male"` to `dsh.profile.bundles` in the profile's
 > `package.json` (or enable it under **Settings → Plugins**). Replace `web` with your profile name if different.
@@ -72,7 +78,7 @@ Stored under `localStorage` keys `dsh-boot-animation-male:settings:v1` and `dsh-
 
 ## Compatibility
 
-- DSH `0.2.0-rc.2`, Web front end (`dsh web` or the desktop app).
+- DSH `0.3.0-rc.4`, Web front end (desktop app). Versions up to 1.0.3 call the removed `connection.requestRejection`, so the media routes do not register there.
 - Web platform only; the Host half silently skips route registration where no `webServer` exists, so headless/TUI profiles still boot.
 - Chrome / Edge / Firefox current versions; Safari needs H.264 MP4 support.
 - 4.4 MB video + ~0.9 MB of wallpapers, fetched on first load, then cached via `Cache-Control` + `ETag`.

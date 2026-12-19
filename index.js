@@ -9,6 +9,11 @@
  * 服务按需注入：`ctx.inject(['webServer'], ...)` 而不是 `inject: ['webServer']`。
  * 在 headless / tui 这类没有 Web 服务的组合里，硬注入会让插件行永远 pending，
  * 整个 profile 起不来；按需注入时插件照常激活、只是不注册路由。
+ *
+ * 路由准入（DSH 0.3.0-rc.4）：`connection.requestRejection` 已按
+ * v0.2.2-rc.2 的升级指南移除。改由 webServer 的 `auth: 'required'`
+ * 声明保护路由：沿用 Web GUI 的凭据与来源校验，未通过准入的请求
+ * 在进入 handler 之前就被拒绝；通过后 handler 的第三个参数才是 Peer。
  */
 import { createReadStream, statSync } from 'node:fs'
 import { extname, join, normalize, sep } from 'node:path'
@@ -18,6 +23,8 @@ import { fileURLToPath } from 'node:url'
 const ROUTE = '/dsh-boot-animation-male'
 /** 打包进本包的媒体目录。 */
 const ASSETS_DIR = join(fileURLToPath(new URL('.', import.meta.url)), 'assets')
+/** 与 package.json 保持同步，供 health 探测使用。 */
+const VERSION = '1.0.4'
 
 const MIME = {
   '.mp4': 'video/mp4',
@@ -67,7 +74,7 @@ function serve(req, res) {
   }
 
   if (urlPath === ROUTE + '/health') {
-    sendJson(res, 200, { ok: true, plugin: 'dsh-boot-animation-male', version: '1.0.3' })
+    sendJson(res, 200, { ok: true, plugin: 'dsh-boot-animation-male', version: VERSION })
     return
   }
 
@@ -144,31 +151,16 @@ function serve(req, res) {
 }
 
 export function apply(ctx) {
-  ctx.inject(['webServer', 'connection'], (injected) => {
+  ctx.inject(['webServer'], (injected) => {
     const webServer = injected.webServer
-    const connection = injected.connection
     if (!webServer || typeof webServer.register !== 'function') return
-    // The media route uses the same browser trust boundary as /api: a request
-    // without a valid cookie is rejected, so another page open in the browser
-    // cannot read these files through the user's session.
-    if (!connection || typeof connection.requestRejection !== 'function') return
-    const guarded = (req, res) => {
-      let rejection
-      try {
-        rejection = connection.requestRejection({ headers: req.headers })
-      } catch {
-        rejection = 403
-      }
-      if (rejection) {
-        sendJson(res, rejection, { ok: false, error: 'unauthorized' })
-        return
-      }
-      return serve(req, res)
-    }
+    // auth: 'required' 是默认值，显式写出来让路由的准入边界一目了然：
+    // 与 Web GUI 使用同一套登录 Cookie 与 Host/Origin 校验，不额外开口子。
     injected.effect(() => webServer.register({
       kind: 'prefix',
       path: ROUTE,
-      handler: guarded,
+      auth: 'required',
+      handler: serve,
     }))
   })
 }

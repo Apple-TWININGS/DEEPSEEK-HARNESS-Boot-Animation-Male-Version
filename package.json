@@ -1,6 +1,6 @@
 {
   "name": "dsh-boot-animation-male",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "DeepSeek Harness 开机动画 + 3 张壁纸：进入 Web 界面先播 8.6 秒蓝调开机动画，可选同主题壁纸做页面背景。",
   "type": "module",
   "main": "./index.js",
@@ -48,7 +48,7 @@
   },
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.2.2-rc.5"
+    "dsh": "^0.3.0-rc.4"
   },
   "dsh": {
     "bundle": {
