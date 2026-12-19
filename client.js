@@ -19,7 +19,7 @@ window.__ModuleLoader__.load({
     const { useCallback, useEffect, useRef, useState } = React
 
     const PKG = 'dsh-boot-animation-male'
-    const VERSION = '1.0.2'
+    const VERSION = '1.0.4'
     const STORAGE_KEY = PKG + ':settings:v1'
     const PLAYED_KEY = PKG + ':played:v1'
     const MEDIA = '/dsh-boot-animation-male/assets/'
@@ -170,7 +170,7 @@ window.__ModuleLoader__.load({
       '.dbm-motion{display:flex;flex-direction:column;gap:10px}',
       '.dbm-chips{display:flex;gap:6px;flex-wrap:wrap}',
       '.dbm-chip{padding:5px 11px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);font:inherit;font-size:12px;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}',
-      '.dbm-chip:hover{background:var(--dsw-alias-interactive-bg-hover)}',
+      '.dbm-chip:hover{background:var(--dsw-alias-bg-overlay)}',
       '.dbm-chip.dbm-on{border-color:var(--dsw-alias-brand-primary);color:var(--dsw-alias-label-primary);box-shadow:inset 0 0 0 1px var(--dsw-alias-brand-primary)}',
       // 设置页
       '.dbm-page{display:flex;flex-direction:column;gap:18px;padding:2px 2px 28px;font-size:13px;line-height:1.5;color:var(--dsw-alias-label-primary)}',
@@ -181,7 +181,7 @@ window.__ModuleLoader__.load({
       '.dbm-row{display:flex;align-items:center;justify-content:space-between;gap:18px}',
       '.dbm-row-label{display:flex;flex-direction:column;gap:2px;min-width:0}',
       '.dbm-row-label b{font-size:13px;font-weight:500}',
-      '.dbm-row-label span{font-size:11.5px;line-height:1.5;color:var(--dsw-alias-label-tertiary)}',
+      '.dbm-row-label span{font-size:11.5px;line-height:1.5;color:var(--dsw-alias-label-secondary)}',
       '.dbm-switch{display:flex;align-items:center;gap:8px;flex:0 0 auto}',
       '.dbm-switch input{width:16px;height:16px;margin:0;cursor:pointer;accent-color:var(--dsw-alias-brand-primary)}',
       '.dbm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}',
@@ -190,14 +190,14 @@ window.__ModuleLoader__.load({
       '.dbm-thumb:hover img{opacity:1;transform:scale(1.035)}',
       '.dbm-thumb.dbm-on{border-color:var(--dsw-alias-brand-primary);box-shadow:inset 0 0 0 2px var(--dsw-alias-brand-primary)}',
       '.dbm-thumb-cap{position:absolute;left:8px;bottom:7px;padding:1px 7px;border-radius:999px;background:rgba(4,8,16,.52);color:#eaf3ff;font-size:11px;letter-spacing:.02em}',
-      '.dbm-thumb-none{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-style:dashed;color:var(--dsw-alias-label-tertiary);font-size:12px}',
+      '.dbm-thumb-none{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-style:dashed;color:var(--dsw-alias-label-secondary);font-size:12px}',
       '.dbm-thumb-none small{font-size:10.5px;opacity:.8}',
       '.dbm-slider{display:flex;align-items:center;gap:12px}',
       '.dbm-slider input[type=range]{flex:1;min-width:0;margin:0;accent-color:var(--dsw-alias-brand-primary)}',
       '.dbm-slider output{flex:0 0 auto;width:40px;text-align:right;font-size:12px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}',
-      '.dbm-hint{margin:0;font-size:11.5px;line-height:1.6;color:var(--dsw-alias-label-tertiary)}',
+      '.dbm-hint{margin:0;font-size:11.5px;line-height:1.6;color:var(--dsw-alias-label-secondary)}',
       '.dbm-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);font:inherit;font-size:12px;cursor:pointer;transition:background .15s ease}',
-      '.dbm-btn:hover{background:var(--dsw-alias-interactive-bg-hover)}',
+      '.dbm-btn:hover{background:var(--dsw-alias-bg-overlay)}',
       '.dbm-btn.dbm-primary{border-color:var(--dsw-alias-border-l2);font-weight:500}',
       '.dbm-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}',
       '.dbm-foot .dbm-grow{flex:1 1 auto}',

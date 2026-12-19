@@ -54,7 +54,13 @@ dsh plugin --profile web add "D:\path\to\DEEPSEEK-HARNESS-Boot-Animation-Male-Ve
 > 如果插件列表里没出现，把 `"dsh-boot-animation-male"` 加到该 profile `package.json` 的 `dsh.profile.bundles`
 > （或直接在 **设置 → 插件** 里启用）。装到别的 profile 时把 `web` 换成对应名字。
 
-> npm 包：[`dsh-boot-animation-male`](https://www.npmjs.com/package/dsh-boot-animation-male)（当前 1.0.2）。
+> npm 包：[`dsh-boot-animation-male`](https://www.npmjs.com/package/dsh-boot-animation-male)（npm 最新为 1.0.3）。
+
+## 1.0.4
+
+- 修复 DSH 0.3.0-rc.4 上的路由失效：改用 `webServer.register({ ..., auth: 'required' })`，不再调用已移除的 `connection.requestRejection`。
+- 把当前主题令牌表里已不存在的 `--dsw-alias-label-tertiary`、`--dsw-alias-interactive-bg-hover` 换成现有令牌。
+- `package.json`、`client.js` 与 `/health` 中的版本号统一为 1.0.4；`engines.dsh` 声明为 `^0.3.0-rc.4`。
 
 ## 使用
 
@@ -79,7 +85,7 @@ dsh-boot-animation-male:played:v1   # 本标签页是否已播过（sessionStora
 
 ## 兼容性
 
-- **DSH**：`0.2.0-rc.2`（Web 端，`dsh web` 或桌面端）实测通过；
+- **DSH**：1.0.4 适配 `0.3.0-rc.4`（Desktop，Web 界面）；1.0.3 及之前的版本使用已移除的 `connection.requestRejection`，在 0.3.0-rc.4 上媒体路由不会注册；
 - **平台**：只有 Web 平台有 UI 半（`dsh.client.platform = "web"`），headless / TUI 里宿主半会静默不注册路由，不影响启动；
 - **浏览器**：Chrome / Edge / Firefox 新版；Safari 需要支持 H.264 MP4；
 - **资源体积**：`assets/boot.mp4` 4.4 MB + 三张壁纸约 0.9 MB，只在首次打开时拉取，之后走 `Cache-Control` + `ETag`。
